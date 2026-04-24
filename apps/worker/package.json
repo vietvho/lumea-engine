@@ -1,0 +1,29 @@
+{
+  "name": "@lumea/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.50.1",
+    "@lumea/db": "*",
+    "@lumea/types": "*",
+    "@supabase/supabase-js": "^2.104.0",
+    "axios": "^1.15.2",
+    "bullmq": "^5.34.8",
+    "cheerio": "^1.2.0",
+    "https-proxy-agent": "^7.0.6",
+    "ioredis": "^5.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

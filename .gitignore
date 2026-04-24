@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build outputs
+.next
+dist
+out
+build
+.turbo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Drizzle
+drizzle/meta
+
+# Playwright
+playwright-report/
+test-results/
+
+# Misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+.vercel
+
+# Separate App
+apps/web/
