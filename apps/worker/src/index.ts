@@ -9,8 +9,8 @@ console.log('[Worker] Starting Lumea Next.js background worker...');
 
 // This is where the core logic of scraping -> LLM -> DB goes.
 const processJob = async (job: any) => {
-  const { handle, jobId } = job.data;
-  console.log(`[Worker] Started processing handle: ${handle}`);
+  const { handle, jobId, userId } = job.data;
+  console.log(`[Worker] Started processing handle: ${handle} (User: ${userId})`);
 
   try {
     // --- PHASE 1: Playwright Scraping ---
@@ -78,6 +78,7 @@ const processJob = async (job: any) => {
     const formattedLinks = profileData.externalLinks.map((link: string) => ({ label: 'Link', url: link }));
 
     const siteDataPayload = {
+      userId,
       creatorId: creator.id,
       slug: handle.toLowerCase(),
       brandIdentity,
