@@ -44,6 +44,7 @@ export const creators = pgTable("creators", {
 
 export const sites = pgTable("sites", {
   id: uuid("id").defaultRandom().primaryKey(),
+  userId: text("user_id").notNull(), // Clerk User ID
   creatorId: uuid("creator_id").references(() => creators.id, { onDelete: "cascade" }).notNull(),
   slug: text("slug").notNull().unique(),  // same as handle, lowercase
   brandIdentity: jsonb("brand_identity").$type<BrandIdentity>().notNull(),
@@ -60,6 +61,7 @@ export const sites = pgTable("sites", {
 
 export const jobs = pgTable("jobs", {
   id: uuid("id").defaultRandom().primaryKey(),
+  userId: text("user_id"), // Clerk User ID (optional for now to support existing jobs if any)
   handle: text("handle").notNull(),
   status: jobStatusEnum("status").notNull().default("pending"),
   reason: text("reason"),         // failure reason
